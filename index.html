@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06070c">
+    <title>MarketNova - Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-main">
+            <a class="brand" href="#" id="homeLink"><span class="brand-mark">M</span><span>Market<span class="brand-accent">Nova</span></span></a>
+            <div class="search-wrap">
+                <input id="searchInput" type="search" placeholder="Mahsulot yoki do'kon qidirish" aria-label="Qidiruv">
+                <button id="searchButton" type="button" aria-label="Izlash">⌕</button>
+            </div>
+            <div class="nav-actions" id="guestActions">
+                <button class="outline-button" id="authButton" type="button">Kirish / Ro'yxatdan o'tish</button>
+            </div>
+            <div class="nav-actions" id="userActions" hidden>
+                <button class="role-button" id="sellerCabinetButton" type="button" hidden>Sotuvchi kabineti</button>
+                <button class="role-button" id="customerCabinetButton" type="button" hidden>Buyurtmalarim</button>
+                <button class="role-button" id="adminCabinetButton" type="button" hidden>Super-Admin</button>
+                <button class="profile-button" id="profileButton" type="button" title="Tizimdan chiqish">
+                    <span id="userAvatar">U</span>
+                    <span class="profile-copy"><b id="userName">Foydalanuvchi</b><small id="roleName">Mijoz</small></span>
+                </button>
+            </div>
+            <div class="preference-controls" aria-label="Til va valyuta">
+                <select id="languageSelector" aria-label="Til">
+                    <option value="uz">UZ</option>
+                    <option value="ru">RU</option>
+                    <option value="en">EN</option>
+                </select>
+                <select id="currencySelector" aria-label="Valyuta">
+                    <option value="UZS">UZS</option>
+                    <option value="USD">USD</option>
+                </select>
+            </div>
+            <button class="icon-button" id="wishlistButton" type="button" aria-label="Sevimlilar">♡ <b id="wishlistCount">0</b></button>
+            <button class="icon-button" id="cartButton" type="button" aria-label="Savatcha">🛒 <b id="cartCount">0</b></button>
+        </div>
+        <nav class="category-nav" id="categoryNav" aria-label="Kategoriyalar">
+            <button class="category-button active" type="button" data-category="Barchasi">Barchasi</button>
+            <button class="category-button" type="button" data-category="Smartfonlar">Smartfonlar</button>
+            <button class="category-button" type="button" data-category="Noutbuklar">Noutbuklar</button>
+            <button class="category-button" type="button" data-category="Aksessuarlar">Aksessuarlar</button>
+            <button class="category-button" type="button" data-category="Gadjetlar">Gadjetlar</button>
+            <button class="category-button" type="button" data-category="Kiyim-kechak">Kiyim-kechak</button>
+            <button class="category-button" type="button" data-category="Uy-ro'zg'or">Uy-ro'zg'or</button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-copy">
+                <span class="hero-label">Ko'p sotuvchili bozor</span>
+                <h1>Har bir xarid<br><span>o'ziga mos.</span></h1>
+                <p>Ishonchli do'konlar, minglab mahsulotlar va qulay yetkazib berish.</p>
+                <button class="primary-button" id="exploreButton" type="button">Xaridni boshlash</button>
+            </div>
+            <div class="hero-art" aria-hidden="true"><div class="orb orb-one">▰</div><div class="orb orb-two">◆</div><div class="orb orb-three">◉</div></div>
+        </section>
+
+        <section class="catalog" id="catalog">
+            <div class="catalog-header">
+                <div><span class="section-kicker">Barcha sotuvchilar</span><h2>Tanlangan mahsulotlar</h2></div>
+                <div class="catalog-controls">
+                    <select id="storeFilter" aria-label="Do'kon bo'yicha filter"><option value="Barchasi">Barcha do'konlar</option></select>
+                    <select id="sortSelect" aria-label="Narx bo'yicha saralash">
+                        <option value="default">Tavsiya etiladi</option>
+                        <option value="low">Arzonidan qimmatiga</option>
+                        <option value="high">Qimmatidan arzoniga</option>
+                    </select>
+                </div>
+            </div>
+            <section class="storefront-banner" id="storefrontBanner" hidden aria-live="polite">
+                <div>
+                    <span class="section-kicker" id="storefrontKicker">Do'kon sahifasi</span>
+                    <h2 id="storefrontName"></h2>
+                    <p id="storefrontDescription"></p>
+                    <div class="storefront-stats">
+                        <span id="storefrontProductCount"></span>
+                        <span id="storefrontRating"></span>
+                    </div>
+                </div>
+                <button class="outline-button" id="allStoresButton" type="button">Barcha tovarlar</button>
+            </section>
+            <div class="product-grid" id="productGrid"></div>
+            <p class="empty-message" id="emptyMessage">Mahsulot topilmadi.</p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-main">
+            <div><a class="brand footer-brand" href="#"><span class="brand-mark">M</span><span>Market<span class="brand-accent">Nova</span></span></a><p>Ko'p sotuvchili onlayn marketplace.</p></div>
+            <div><h3>Yordam</h3><p>Yetkazib berish</p><p>Qaytarish siyosati</p></div>
+            <div><h3>Aloqa</h3><p>+998 90 123 45 67</p><p>support@marketnova.uz</p></div>
+        </div>
+        <div class="footer-bottom">2026 MarketNova. Barcha huquqlar himoyalangan.</div>
+    </footer>
+
+    <div class="overlay" id="overlay"></div>
+
+    <aside class="slide-panel" id="cartPanel" aria-hidden="true">
+        <div class="panel-header"><h2>Savatcha</h2><button class="close-button" type="button" data-close="cart" aria-label="Yopish">×</button></div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="total-row"><span>Jami</span><strong id="cartTotal">0 so'm</strong></div>
+            <div class="promo-box"><input id="promoInput" type="text" placeholder="Promokod" maxlength="30"><button id="applyPromoButton" type="button">Qo'llash</button></div>
+            <p class="promo-message" id="promoMessage"></p>
+            <button class="primary-button full-button" id="checkoutButton" type="button">Buyurtma berish</button>
+        </div>
+    </aside>
+
+    <aside class="slide-panel wishlist-panel" id="wishlistPanel" aria-hidden="true">
+        <div class="panel-header"><h2>Sevimlilar</h2><button class="close-button" type="button" data-close="wishlist" aria-label="Yopish">×</button></div>
+        <div class="wishlist-items" id="wishlistItems"></div>
+    </aside>
+
+    <div class="modal" id="authModal" aria-hidden="true">
+        <div class="modal-card auth-card">
+            <button class="close-button modal-close" type="button" data-close="auth" aria-label="Yopish">×</button>
+            <div class="auth-tabs">
+                <button class="auth-tab active" type="button" data-auth-tab="login">Kirish</button>
+                <button class="auth-tab" type="button" data-auth-tab="customerRegister">Mijoz bo'lish</button>
+                <button class="auth-tab" type="button" data-auth-tab="sellerRegister">Sotuvchi bo'lish</button>
+                <button class="auth-tab" type="button" data-auth-tab="adminLogin">Admin</button>
+            </div>
+            <form id="loginForm" class="auth-form">
+                <h2>Xush kelibsiz</h2>
+                <label>Email<input name="email" type="email" required maxlength="120" placeholder="email@example.com"></label>
+                <label>Parol<input name="password" type="password" required minlength="6" maxlength="100"></label>
+                <button class="primary-button full-button" type="submit">Kirish</button>
+            </form>
+            <form id="customerRegisterForm" class="auth-form" hidden>
+                <h2>Mijoz sifatida ro'yxatdan o'tish</h2>
+                <label>Ism-familiya<input name="name" type="text" required maxlength="60" placeholder="Aziz Azizov"></label>
+                <label>Telefon raqam<input name="phone" type="tel" required maxlength="20" placeholder="+998901234567"></label>
+                <label>Email<input name="email" type="email" required maxlength="120" placeholder="email@example.com"></label>
+                <label>Parol<input name="password" type="password" required minlength="6" maxlength="100"></label>
+                <button class="primary-button full-button" type="submit">Ro'yxatdan o'tish</button>
+            </form>
+            <form id="sellerRegisterForm" class="auth-form" hidden>
+                <h2>Sotuvchi sifatida ro'yxatdan o'tish</h2>
+                <label>Sotuvchi ismi<input name="name" type="text" required maxlength="60"></label>
+                <label>Do'kon nomi<input name="storeName" type="text" required maxlength="80" placeholder="iStore Tashkent"></label>
+                <label>Telefon raqam<input name="phone" type="tel" required maxlength="20" placeholder="+998901234567"></label>
+                <label>Email<input name="email" type="email" required maxlength="120"></label>
+                <label>Parol<input name="password" type="password" required minlength="6" maxlength="100"></label>
+                <label>Do'kon tavsifi<textarea name="storeDescription" required maxlength="300"></textarea></label>
+                <button class="primary-button full-button" type="submit">Hamkor bo'lish</button>
+            </form>
+            <form id="adminLoginForm" class="auth-form" hidden>
+                <h2>Super-Admin kirish</h2>
+                <label>Login<input name="email" type="text" required value="admin"></label>
+                <label>Parol<input name="password" type="password" required value="admin123"></label>
+                <button class="primary-button full-button" type="submit">Admin kabineti</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="dashboardModal" aria-hidden="true">
+        <div class="modal-card dashboard-card">
+            <div class="dashboard-header"><div><span class="section-kicker" id="dashboardKicker">Kabinet</span><h2 id="dashboardTitle">Shaxsiy kabinet</h2></div><button class="close-button" type="button" data-close="dashboard" aria-label="Yopish">×</button></div>
+            <div class="dashboard-tabs" id="dashboardTabs"></div>
+            <div class="dashboard-content" id="dashboardContent"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="checkoutModal" aria-hidden="true">
+        <div class="modal-card checkout-card">
+            <div class="panel-header"><h2>Buyurtma ma'lumotlari</h2><button class="close-button" type="button" data-close="checkout" aria-label="Yopish">×</button></div>
+            <form id="checkoutForm" class="checkout-form">
+                <label>Yetkazib berish manzili<textarea name="address" required maxlength="300" placeholder="Shahar, ko'cha, uy"></textarea></label>
+                <label>To'lov turi<select name="payment" required><option value="Naqd">Naqd</option><option value="Karta">Karta</option><option value="Nasiya">Nasiya</option></select></label>
+                <button class="primary-button full-button" type="submit">Buyurtmani tasdiqlash</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="productModal" aria-hidden="true"><div class="modal-card product-modal-card" id="productModalContent"></div></div>
+
+    <div class="modal" id="chatModal" aria-hidden="true">
+        <div class="modal-card chat-card">
+            <div class="panel-header"><div><span class="section-kicker">Ichki chat</span><h2 id="chatTitle">Sotuvchi bilan chat</h2></div><button class="close-button" type="button" data-close="chat" aria-label="Yopish">×</button></div>
+            <div class="chat-messages" id="chatMessages"></div>
+            <form id="chatForm" class="chat-form"><input name="message" type="text" required maxlength="500" placeholder="Xabaringizni yozing..."><button type="submit">Yuborish</button></form>
+        </div>
+    </div>
+
+    <div class="modal" id="quickBuyModal" aria-hidden="true">
+        <div class="modal-card quick-buy-card">
+            <div class="panel-header"><h2>1 klikda xarid</h2><button class="close-button" type="button" data-close="quickBuy" aria-label="Yopish">×</button></div>
+            <form id="quickBuyForm" class="checkout-form">
+                <label>Ismingiz<input name="name" type="text" required maxlength="60" placeholder="Aziz Azizov"></label>
+                <label>Telefon raqam<input name="phone" type="tel" required maxlength="20" placeholder="+998901234567"></label>
+                <button class="primary-button full-button" type="submit">Buyurtma berish</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal image-zoom-modal" id="imageZoomModal" aria-hidden="true">
+        <div class="image-zoom-card">
+            <button class="close-button image-zoom-close" type="button" data-close="imageZoom" aria-label="Yopish">×</button>
+            <img id="imageZoomView" alt="">
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-icon">✓</span><span id="toastText"></span></div>
+    <script src="script.js"></script>
+</body>
+</html>
