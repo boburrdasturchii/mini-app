@@ -49,6 +49,7 @@ button{cursor:pointer}
 .primary-button:hover{transform:translateY(-2px)}
 .primary-button:disabled{cursor:not-allowed;opacity:.55}
 .hero-art{position:absolute;right:7%;top:0;width:390px;height:100%}
+.hero-image{position:absolute;right:-15px;bottom:-22px;width:min(440px,52vw);height:390px;object-fit:contain;filter:drop-shadow(0 25px 35px rgba(0,0,0,.38))}
 .orb{position:absolute;width:145px;height:145px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.12);border-radius:28px;background:rgba(255,255,255,.055);backdrop-filter:blur(12px);color:#cfc2ff;font-size:55px}
 .orb-one{left:65px;top:38px;transform:rotate(-8deg);animation:float 5s infinite}.orb-two{right:0;bottom:24px;transform:rotate(9deg);animation:float 5.5s infinite}.orb-three{left:0;bottom:20px;transform:rotate(5deg);animation:float 4.5s infinite}
 @keyframes float{50%{transform:translateY(-12px)}}

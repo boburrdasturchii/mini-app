@@ -248,12 +248,12 @@ const demoUsers = [
 ];
 
 const demoProducts = [
-    { id:"demo-1", name:"iPhone 16 Pro", category:"Smartfonlar", price:13000000, oldPrice:14500000, stock:8, rating:4.9, storeName:"Apple Zone", sellerId:"seller-1", description:"A18 Pro chipli, 48 MP kamera tizimli premium smartfon.", image:makeDemoImage("iPhone 16 Pro","phone","#192c55","#8054ad") },
-    { id:"demo-2", name:"MacBook Air M3", category:"Noutbuklar", price:14500000, oldPrice:16000000, stock:2, rating:4.8, storeName:"Apple Zone", sellerId:"seller-1", description:"Yengil noutbuk, kuchli M3 chip va uzoq batareya.", image:makeDemoImage("MacBook Air M3","laptop","#263b52","#507899") },
-    { id:"demo-3", name:"AirPods Pro 2", category:"Aksessuarlar", price:3000000, oldPrice:3400000, stock:15, rating:4.7, storeName:"Tech House", sellerId:"seller-2", description:"H2 chipli faol shovqinni kamaytirish tizimi.", image:makeDemoImage("AirPods Pro 2","earbuds","#3b285b","#b46782") },
-    { id:"demo-4", name:"Smart Watch S10", category:"Gadjetlar", price:1950000, oldPrice:2200000, stock:3, rating:4.6, storeName:"Tech House", sellerId:"seller-2", description:"Sog'liq, sport va bildirishnomalar uchun aqlli soat.", image:makeDemoImage("Smart Watch S10","watch","#25434b","#508a85") },
-    { id:"demo-5", name:"Bomber kurtka", category:"Kiyim-kechak", price:580000, oldPrice:720000, stock:12, rating:4.5, storeName:"Style Market", sellerId:"seller-3", description:"Issiq, qulay va kundalik kiyishga mos kurtka.", image:makeDemoImage("Bomber kurtka","jacket","#583647","#a96c5a") },
-    { id:"demo-6", name:"Premium changyutgich", category:"Uy-ro'zg'or", price:2400000, oldPrice:2800000, stock:7, rating:4.8, storeName:"Uy Market", sellerId:"seller-4", description:"Simsiz, kuchli va yengil uy changyutgichi.", image:makeDemoImage("Premium uy jihozi","other","#24324f","#6e62a5") }
+    { id:"demo-1", name:"iPhone 16 Pro", category:"Smartfonlar", price:13000000, oldPrice:14500000, stock:8, rating:4.9, storeName:"Apple Zone", sellerId:"seller-1", description:"A18 Pro chipli, 48 MP kamera tizimli premium smartfon.", image:"assets/iphone.svg", images:["assets/iphone.svg"] },
+    { id:"demo-2", name:"MacBook Air M3", category:"Noutbuklar", price:14500000, oldPrice:16000000, stock:2, rating:4.8, storeName:"Apple Zone", sellerId:"seller-1", description:"Yengil noutbuk, kuchli M3 chip va uzoq batareya.", image:"assets/macbook.svg", images:["assets/macbook.svg"] },
+    { id:"demo-3", name:"AirPods Pro 2", category:"Aksessuarlar", price:3000000, oldPrice:3400000, stock:15, rating:4.7, storeName:"Tech House", sellerId:"seller-2", description:"H2 chipli faol shovqinni kamaytirish tizimi.", image:"assets/airpods.svg", images:["assets/airpods.svg"] },
+    { id:"demo-4", name:"Smart Watch S10", category:"Gadjetlar", price:1950000, oldPrice:2200000, stock:3, rating:4.6, storeName:"Tech House", sellerId:"seller-2", description:"Sog'liq, sport va bildirishnomalar uchun aqlli soat.", image:"assets/watch.svg", images:["assets/watch.svg"] },
+    { id:"demo-5", name:"Bomber kurtka", category:"Kiyim-kechak", price:580000, oldPrice:720000, stock:12, rating:4.5, storeName:"Style Market", sellerId:"seller-3", description:"Issiq, qulay va kundalik kiyishga mos kurtka.", image:"assets/jacket.svg", images:["assets/jacket.svg"] },
+    { id:"demo-6", name:"Premium changyutgich", category:"Uy-ro'zg'or", price:2400000, oldPrice:2800000, stock:7, rating:4.8, storeName:"Uy Market", sellerId:"seller-4", description:"Simsiz, kuchli va yengil uy changyutgichi.", image:"assets/vacuum.svg", images:["assets/vacuum.svg"] }
 ];
 
 const MAX_PRODUCT_IMAGES = 4;
@@ -275,9 +275,10 @@ function getProductImages(product) {
 function safeImageSource(source) {
     const value = String(source || "").trim();
     if (/^data:image\/(?:jpeg|png|webp|svg\+xml);base64,[A-Za-z0-9+/=]+$/i.test(value)) return value;
+    if (/^(?:\.\/|\/)?assets\/[^?#]+$/i.test(value)) return value.replace(/^\/+/, "");
     try {
         const parsed = new URL(value, window.location.href);
-        if (parsed.protocol === "https:" || parsed.protocol === "http:") return parsed.href;
+        if (parsed.protocol === "https:" || parsed.protocol === "http:" || parsed.protocol === "file:") return parsed.href;
     } catch (error) {
         return IMAGE_FALLBACK;
     }
@@ -571,7 +572,7 @@ function initializeData() {
         if (Array.isArray(storedProducts)) {
             storedProducts.forEach(function (product) {
                 const demoProduct = demoProducts.find(function (item) { return String(item.id) === String(product.id); });
-                if (demoProduct && /^https?:\/\/images\.unsplash\.com\//i.test(String(product.image || ""))) {
+                if (demoProduct) {
                     product.image = demoProduct.image;
                     product.images = [demoProduct.image];
                     updatedDemoImage = true;
